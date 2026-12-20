@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# QZone Auto Liker 本地登录配置与运行产物
+config.json
+config.json.tmp
+chromedriver.exe
+chromedriver.tmp
+app.log.*
