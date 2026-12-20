@@ -226,6 +226,13 @@ def get_nickname(button):
         item = button.find_element(
             By.XPATH, "./ancestor::li[contains(@class, 'f-single')][1]"
         )
+        try:
+            author = item.find_element(By.CSS_SELECTOR, ".f-single-head a.f-name")
+            name = author.text.strip()
+            if name:
+                return name
+        except WebDriverException:
+            pass
         return item.find_element(By.CSS_SELECTOR, "a.nickname").text.strip() or "未知用户"
     except WebDriverException:
         return "未知用户"
